@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="PULSE is a minimal, native system monitor for Linux, Android and Windows. Live metrics, a guarded process manager, no cloud and no telemetry."
+    />
+    <meta name="theme-color" content="#08090c" />
+    <title>PULSE — Your machine, at a glance</title>
+    <link rel="icon" href="assets/pulse.svg" type="image/svg+xml" />
+    <link rel="preload" as="image" href="assets/screen-overview.png" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div id="scroll-progress" aria-hidden="true"></div>
+
+    <header class="site-header" id="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="#top" aria-label="PULSE home">
+          <img src="assets/pulse.svg" alt="" width="30" height="30" />
+          <span class="brand-name">PULSE</span>
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+          <a href="#screens">Screens</a>
+          <a href="#download">Download</a>
+          <a href="#features">Features</a>
+          <a href="#install">Install</a>
+          <a href="#privacy">Privacy</a>
+        </nav>
+        <a class="header-cta" href="#download">Get PULSE <span aria-hidden="true">↗</span></a>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="top" aria-labelledby="hero-title">
+        <div class="wrap hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow hero-item"><span class="live-dot" aria-hidden="true"></span> Native · Private · Live</p>
+            <h1 id="hero-title" class="hero-item">Your machine,<br /><span class="grad-text">at a glance.</span></h1>
+            <p class="lead hero-item">
+              PULSE is a small, fast system monitor built with Rust and egui.
+              CPU, memory, storage, power and network — read locally, updated
+              every second, never sent anywhere.
+            </p>
+            <div class="hero-actions hero-item">
+              <a class="btn btn-primary" href="#download">
+                Download PULSE
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10m0 0 4-4m-4 4-4-4M4 16h12" /></svg>
+              </a>
+              <a class="btn btn-ghost" href="#screens">See it in action</a>
+            </div>
+            <p class="hero-note hero-item">
+              Free and open source (MIT) · Linux, Android and Windows
+            </p>
+          </div>
+
+          <figure class="hero-preview hero-item">
+            <div class="window window-glow">
+              <div class="window-bar" aria-hidden="true">
+                <span></span><span></span><span></span>
+                <small>pulse — overview</small>
+              </div>
+              <button
+                class="shot-button"
+                type="button"
+                data-gallery-open
+                data-title="Overview — live telemetry at a glance"
+              >
+                <img
+                  src="assets/screen-overview.png"
+                  alt="PULSE overview screen showing live CPU, memory, storage and network cards with sparklines"
+                  width="1866"
+                  height="1000"
+                  fetchpriority="high"
+                />
+                <span class="shot-zoom" aria-hidden="true">View</span>
+              </button>
+            </div>
+            <div class="hero-float" aria-hidden="true">
+              <img src="assets/screen-processor.png" alt="" width="969" height="498" loading="lazy" />
+            </div>
+            <figcaption>The overview screen — four live cards, no clutter.</figcaption>
+          </figure>
+        </div>
+
+        <div class="wrap">
+          <dl class="stat-strip reveal" aria-label="PULSE at a glance">
+            <div><dt>Refresh</dt><dd>1.0 s</dd></div>
+            <div><dt>Runtime</dt><dd>~11 MB</dd></div>
+            <div><dt>Telemetry</dt><dd>None</dd></div>
+            <div><dt>Processes</dt><dd>990+ listed</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="section section-alt reveal" id="screens" aria-labelledby="screens-title">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="eyebrow">Screens</p>
+            <h2 id="screens-title">Every signal, one calm surface.</h2>
+            <p class="section-sub">
+              Real screenshots of the app — overview cards, the guarded process
+              table, deep system readouts and focused detail dialogs. Click any
+              shot to enlarge it.
+            </p>
+          </div>
+
+          <div class="gallery">
+            <figure class="gallery-card span-7 reveal">
+              <button
+                class="shot-button"
+                type="button"
+                data-gallery-open
+                data-title="Overview — CPU, memory, storage and network with live sparklines"
+              >
+                <img
+                  src="assets/screen-overview.png"
+                  alt="PULSE Overview screen with CPU, memory, storage and network cards"
+                  width="1866"
+                  height="1000"
+                  loading="lazy"
+                />
+                <span class="shot-zoom" aria-hidden="true">Enlarge</span>
+              </button>
+              <figcaption>
+                <strong>Overview</strong>
+                <span>Four live cards, sparklines and hardware context at a glance.</span>
+              </figcaption>
+            </figure>
+
+            <figure class="gallery-card span-5 reveal">
+              <button
+                class="shot-button"
+                type="button"
+                data-gallery-open
+                data-title="Processor details — utilisation, cores, frequency and temperature"
+              >
+                <img
+                  src="assets/screen-processor.png"
+                  alt="Processor detail dialog listing model, cores, frequency, temperature and load average"
+                  width="969"
+                  height="498"
+                  loading="lazy"
+                />
+                <span class="shot-zoom" aria-hidden="true">Enlarge</span>
+              </button>
+              <figcaption>
+                <strong>Processor detail</strong>
+                <span>Click a card to inspect sensors, cores and load.</span>
+              </figcaption>
+            </figure>
+
+            <figure class="gallery-card span-7 reveal">
+              <button
+                class="shot-button"
+                type="button"
+                data-gallery-open
+                data-title="Processes — search, sort, inspect and terminate safely"
+              >
+                <img
+                  src="assets/screen-processes.png"
+                  alt="PULSE Processes screen with sortable table, search box and guarded auto-refresh toggle"
+                  width="1866"
+                  height="1000"
+                  loading="lazy"
+                />
+                <span class="shot-zoom" aria-hidden="true">Enlarge</span>
+              </button>
+              <figcaption>
+                <strong>Processes</strong>
+                <span>Search, sort and inspect 990+ processes with guarded SIGTERM controls.</span>
+              </figcaption>
+            </figure>
+
+            <figure class="gallery-card span-5 reveal">
+              <button
+                class="shot-button"
+                type="button"
+                data-gallery-open
+                data-title="Memory details — usage history and reclaimable cache"
+              >
+                <img
+                  src="assets/screen-memory.png"
+                  alt="Memory detail dialog showing used memory, total memory and usage history graph"
+                  width="975"
+                  height="497"
+                  loading="lazy"
+                />
+                <span class="shot-zoom" aria-hidden="true">Enlarge</span>
+              </button>
+              <figcaption>
+                <strong>Memory detail</strong>
+                <span>Usage history with cache and buffers accounted for honestly.</span>
+              </figcaption>
+            </figure>
+
+            <figure class="gallery-card span-7 reveal">
+              <button
+                class="shot-button"
+                type="button"
+                data-gallery-open
+                data-title="System — operating system, graphics and hardware facts"
+              >
+                <img
+                  src="assets/screen-system.png"
+                  alt="PULSE System screen showing operating system, graphics, processor and storage cards"
+                  width="1868"
+                  height="1005"
+                  loading="lazy"
+                />
+                <span class="shot-zoom" aria-hidden="true">Enlarge</span>
+              </button>
+              <figcaption>
+                <strong>System</strong>
+                <span>OS, graphics, processor, storage and power facts in one place.</span>
+              </figcaption>
+            </figure>
+
+            <figure class="gallery-card span-5 reveal">
+              <button
+                class="shot-button"
+                type="button"
+                data-gallery-open
+                data-title="Sensors and power — memory, filesystems and battery health"
+              >
+                <img
+                  src="assets/screen-sensors.png"
+                  alt="PULSE System lower section showing memory breakdown, mounted filesystems and battery health"
+                  width="1862"
+                  height="994"
+                  loading="lazy"
+                />
+                <span class="shot-zoom" aria-hidden="true">Enlarge</span>
+              </button>
+              <figcaption>
+                <strong>Sensors &amp; power</strong>
+                <span>Memory breakdown, mounted filesystems and battery health.</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="section reveal" id="download" aria-labelledby="download-title">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="eyebrow">Downloads</p>
+            <h2 id="download-title">Pick your platform.</h2>
+            <p class="section-sub">
+              Version 1.0.0. Every build is the same monitoring core, adapted to
+              the platform it runs on.
+            </p>
+          </div>
+
+          <div class="platform-grid">
+            <article class="platform featured reveal">
+              <div class="platform-top">
+                <img src="assets/pulse.svg" alt="" width="40" height="40" />
+                <span class="tag tag-accent">Recommended</span>
+              </div>
+              <h3>Linux</h3>
+              <p>
+                The full desktop experience — native window, CPU and temperature
+                sensors, GPU details and the process manager.
+              </p>
+              <dl class="specs">
+                <div><dt>File</dt><dd>pulse-linux-x86_64.tar.gz</dd></div>
+                <div><dt>Size</dt><dd id="size-linux">4.7 MB</dd></div>
+                <div><dt>Requires</dt><dd>x86_64 · glibc</dd></div>
+              </dl>
+              <a class="btn btn-primary btn-block" href="downloads/pulse-linux-x86_64.tar.gz" download>
+                Download for Linux
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10m0 0 4-4m-4 4-4-4M4 16h12" /></svg>
+              </a>
+              <p class="platform-foot">Works on Omarchy, Arch, Fedora and other desktops.</p>
+            </article>
+
+            <article class="platform reveal">
+              <div class="platform-top">
+                <svg class="platform-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5 9 1m8 2.5L15 1M4 9h16M5 9v9a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3V9M9 18h6" /></svg>
+                <span class="tag">Mobile</span>
+              </div>
+              <h3>Android</h3>
+              <p>
+                The same engine in a mobile layout — top navigation, stacked
+                cards and process controls that respect the sandbox.
+              </p>
+              <dl class="specs">
+                <div><dt>File</dt><dd>pulse-android-arm64.apk</dd></div>
+                <div><dt>Size</dt><dd id="size-android">3.3 MB</dd></div>
+                <div><dt>Requires</dt><dd>arm64-v8a · Android 7+</dd></div>
+              </dl>
+              <a class="btn btn-secondary btn-block" href="downloads/pulse-android-arm64.apk" download>
+                Download APK
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10m0 0 4-4m-4 4-4-4M4 16h12" /></svg>
+              </a>
+              <p class="platform-foot">Debug-signed for sideloading · install with adb or a file manager.</p>
+            </article>
+
+            <article class="platform reveal">
+              <div class="platform-top">
+                <svg class="platform-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5v-9ZM12 12l8-4.5M12 12 4 7.5M12 12v9" /></svg>
+                <span class="tag">Windows</span>
+              </div>
+              <h3>Windows</h3>
+              <p>
+                The same monitoring core as a native Windows executable —
+                run <code>pulse.exe</code> directly, no installation required.
+              </p>
+              <dl class="specs">
+                <div><dt>File</dt><dd>pulse-windows-x86_64.zip</dd></div>
+                <div><dt>Size</dt><dd id="size-windows">2.9 MB</dd></div>
+                <div><dt>Requires</dt><dd>x86_64 · Windows 10+</dd></div>
+              </dl>
+              <a class="btn btn-primary btn-block" href="downloads/pulse-windows-x86_64.zip" download>
+                Download for Windows
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10m0 0 4-4m-4 4-4-4M4 16h12" /></svg>
+              </a>
+              <p class="platform-foot">Standalone exe; config in %APPDATA%\pulse.</p>
+            </article>
+          </div>
+
+          <p class="checksum">
+            Verify your download with
+            <a href="downloads/SHA256SUMS.txt">SHA256SUMS.txt</a>.
+          </p>
+        </div>
+      </section>
+
+      <section class="section section-alt reveal" id="features" aria-labelledby="features-title">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="eyebrow">Inside PULSE</p>
+            <h2 id="features-title">Everything you need. Nothing you don't.</h2>
+            <p class="section-sub">
+              Three focused screens, one settings sheet, and no background
+              service quietly collecting data.
+            </p>
+          </div>
+
+          <div class="feature-list">
+            <article class="feature reveal">
+              <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4" /></svg></span>
+              <h3>Live metrics</h3>
+              <p>
+                Per-core CPU, memory with cache accounted for, disk throughput,
+                Wi-Fi rates and hardware temperatures — sampled off the UI
+                thread so the interface never stalls.
+              </p>
+            </article>
+            <article class="feature reveal">
+              <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16M8 4v4m8 2v4M7 16v4" /></svg></span>
+              <h3>Guarded process manager</h3>
+              <p>
+                Search, sort and inspect 990+ processes. Termination uses a
+                graceful SIGTERM only, after PULSE re-checks the PID and blocks
+                critical services, the display server and its own parent chain.
+              </p>
+            </article>
+            <article class="feature reveal">
+              <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z" /></svg></span>
+              <h3>Settings that stick</h3>
+              <p>
+                Theme, accent, sampling cadence, graph history, card visibility
+                and scroll speed are applied live and saved to a small TOML
+                file the moment you change them.
+              </p>
+            </article>
+            <article class="feature reveal">
+              <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.4 8.2 8 9 4.6-.8 8-4 8-9V6l-8-3Zm-3 9 2 2 4-4" /></svg></span>
+              <h3>Private by design</h3>
+              <p>
+                No account, no cloud, no analytics, no Electron. Every number
+                comes from local interfaces and stays in bounded memory.
+              </p>
+            </article>
+            <article class="feature reveal">
+              <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 8h1m2 0h1m2 0h1M8 12h1m2 0h1m2 0h1M8 16h8" /></svg></span>
+              <h3>Keyboard first</h3>
+              <p>
+                Jump between screens with Ctrl+1/2/3, focus search with Ctrl+F,
+                open settings with Ctrl+, and refresh with F5. Esc closes any
+                dialog.
+              </p>
+            </article>
+            <article class="feature reveal">
+              <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H4zM8 20h8m-4-4v4" /></svg></span>
+              <h3>Adapts to your screen</h3>
+              <p>
+                A dense desktop layout becomes a top two-row header with
+                pill navigation and stacked cards below 640 px. On Android the
+                same engine follows the mobile layout automatically.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section reveal" id="install" aria-labelledby="install-title">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="eyebrow">Install</p>
+            <h2 id="install-title">Up and running in a minute.</h2>
+            <p class="section-sub">
+              No root required on Linux. Android works with any sideload method.
+            </p>
+          </div>
+
+          <div class="install-grid">
+            <article class="install-card reveal">
+              <h3>Linux</h3>
+              <div class="code-block">
+                <button class="copy-btn" type="button" aria-label="Copy Linux install commands">Copy</button>
+                <pre><code>tar -xzf pulse-linux-x86_64.tar.gz -C /tmp
+mkdir -p ~/.local/bin
+install -m 755 /tmp/pulse ~/.local/bin/pulse</code></pre>
+              </div>
+              <p>Then launch PULSE from your app launcher, or run <code>pulse</code>.</p>
+            </article>
+
+            <article class="install-card reveal">
+              <h3>Android</h3>
+              <div class="code-block">
+                <button class="copy-btn" type="button" aria-label="Copy Android install command">Copy</button>
+                <pre><code>adb install -r pulse-android-arm64.apk</code></pre>
+              </div>
+              <p>Or open the APK on your device and allow installation from unknown sources.</p>
+            </article>
+
+            <article class="install-card reveal" id="install-windows">
+              <h3>Windows</h3>
+              <p>
+                Extract the zip and run <code>pulse.exe</code> — no installer or
+                runtime required. Prefer to build it yourself on Windows with
+                Rust installed:
+              </p>
+              <div class="code-block">
+                <button class="copy-btn" type="button" aria-label="Copy Windows build commands">Copy</button>
+                <pre><code>git clone &lt;your-pulse-repo-url&gt; pulse
+cd pulse
+cargo build --release
+target\release\pulse.exe</code></pre>
+              </div>
+              <p>
+                The zip above was cross-built from Linux with MinGW-w64. Building
+                natively on Windows only needs the Rust toolchain.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-alt reveal" id="privacy" aria-labelledby="privacy-title">
+        <div class="wrap privacy-grid">
+          <div>
+            <p class="eyebrow">Privacy</p>
+            <h2 id="privacy-title">It reads your machine. Nothing else.</h2>
+          </div>
+          <div class="privacy-copy">
+            <p>
+              PULSE makes no outbound network requests. It reads process and
+              hardware counters from local interfaces, keeps a bounded history
+              in memory, and writes only your preferences to a small TOML file
+              (<code>~/.config/pulse/pulse.toml</code> on desktop, app-private
+              storage on Android).
+            </p>
+            <ul class="check-list">
+              <li>No cloud service, accounts or telemetry</li>
+              <li>No bundled browser runtime or web view</li>
+              <li>No writes outside your user configuration</li>
+              <li>MIT licensed — the source is open to inspection</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <a class="brand" href="#top">
+          <img src="assets/pulse.svg" alt="" width="26" height="26" />
+          <span class="brand-name">PULSE</span>
+        </a>
+        <p>Built with Rust and egui. MIT licensed.</p>
+        <nav aria-label="Footer navigation">
+          <a href="#screens">Screens</a>
+          <a href="#download">Download</a>
+          <a href="#features">Features</a>
+          <a href="#install">Install</a>
+        </nav>
+      </div>
+    </footer>
+
+    <dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-caption">
+      <div class="lightbox-inner">
+        <div class="lightbox-bar">
+          <p id="lightbox-caption"></p>
+          <button class="lightbox-close" type="button" data-lightbox-close aria-label="Close screenshot">
+            Close <span aria-hidden="true">✕</span>
+          </button>
+        </div>
+        <div class="lightbox-stage">
+          <button class="lightbox-nav prev" type="button" data-lightbox-prev aria-label="Previous screenshot">‹</button>
+          <img id="lightbox-image" src="assets/screen-overview.png" alt="" />
+          <button class="lightbox-nav next" type="button" data-lightbox-next aria-label="Next screenshot">›</button>
+        </div>
+      </div>
+    </dialog>
+  </body>
+</html>

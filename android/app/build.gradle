@@ -1,0 +1,39 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'dev.pulse.monitor'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'dev.pulse.monitor'
+        minSdk 24
+        targetSdk 36
+        versionCode 1
+        versionName '1.0.0'
+    }
+
+    sourceSets {
+        main {
+            jniLibs.srcDirs = ['src/main/jniLibs']
+        }
+    }
+
+    // NativeActivity loads libpulse.so via System.loadLibrary, so let the
+    // platform extract it into the app's native library directory.
+    packagingOptions {
+        jniLibs {
+            useLegacyPackaging = true
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            // Debug signing keeps the APK directly installable with adb
+            // without requiring the user to provide a release keystore.
+            signingConfig signingConfigs.debug
+        }
+    }
+}
