@@ -2,6 +2,8 @@
 
 [![Website](https://img.shields.io/badge/website-live-b69cff)](https://janitmalangwani-spec.github.io/pulse/)
 
+Source code: <https://github.com/janitmalangwani-spec/pulse>
+
 A minimal, native system monitor built with Rust and `egui`/`eframe`. PULSE
 shows live CPU, memory, storage and network telemetry on three focused screens,
 plus a process manager and a system-information view. No Electron, no daemon,

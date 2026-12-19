@@ -2,6 +2,8 @@
 
 A dependency-free static site for downloading PULSE on Linux, Android and Windows.
 
+Repository: <https://github.com/janitmalangwani-spec/pulse>
+
 ## Run locally
 
 ```bash
