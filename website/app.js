@@ -1,6 +1,12 @@
-// Small, dependency-free enhancements. The site is fully usable without JS.
+// Small, dependency-free enhancements. The site is fully usable without JS:
+// motion styles are scoped to `.js`, added by an inline snippet in <head>.
 (function () {
   "use strict";
+
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const calm = function () {
+    return reduced.matches;
+  };
 
   // --- Copy install commands to the clipboard, with a visible confirmation.
   document.querySelectorAll(".copy-btn").forEach(function (button) {
@@ -14,11 +20,15 @@
         if (!navigator.clipboard) throw new Error("clipboard unavailable");
         await navigator.clipboard.writeText(code.textContent.trim());
         button.textContent = "Copied";
+        button.classList.remove("copied");
+        void button.offsetWidth;
+        button.classList.add("copied");
       } catch (_) {
         button.textContent = "Select text";
       }
       window.setTimeout(function () {
         button.textContent = original;
+        button.classList.remove("copied");
       }, 1600);
     });
   });
@@ -44,7 +54,66 @@
     update();
   }
 
-  // --- Reveal elements as they enter the viewport.
+  // --- Header gains a soft shadow after the first few pixels of scroll.
+  const header = document.getElementById("site-header");
+  const nav = document.querySelector(".site-nav");
+  const indicator = nav && nav.querySelector(".nav-indicator");
+
+  const positionIndicator = function () {
+    if (!nav || !indicator) return;
+    const active = nav.querySelector("a.active");
+    if (!active) {
+      indicator.style.opacity = "0";
+      return;
+    }
+    indicator.style.opacity = "1";
+    // The pill is 1 px wide, so a unitless scaleX matches the link width.
+    indicator.style.transform =
+      "translate(" + active.offsetLeft + "px, -50%) scaleX(" + active.offsetWidth + ")";
+  };
+
+  if (header) {
+    let ticking = false;
+    const syncChrome = function () {
+      header.classList.toggle("scrolled", window.scrollY > 8);
+      positionIndicator();
+      ticking = false;
+    };
+    const onScroll = function () {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(syncChrome);
+      }
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    syncChrome();
+  }
+
+  // --- Reveal elements as they enter the viewport, with a small stagger.
+  document
+    .querySelectorAll(".section-head > *, .stat-strip > div, .check-list > li")
+    .forEach(function (element) {
+      element.classList.add("reveal");
+    });
+
+  const revealGroups = [
+    ".gallery",
+    ".platform-grid",
+    ".feature-list",
+    ".install-grid",
+    ".stat-strip",
+    ".check-list",
+    ".section-head",
+  ];
+  revealGroups.forEach(function (selector) {
+    document.querySelectorAll(selector).forEach(function (group) {
+      Array.prototype.slice.call(group.children).forEach(function (child, index) {
+        child.style.setProperty("--reveal-delay", Math.min(index * 45, 270) + "ms");
+      });
+    });
+  });
+
   const reveals = Array.prototype.slice.call(document.querySelectorAll(".reveal"));
   if (reveals.length) {
     if ("IntersectionObserver" in window) {
@@ -90,6 +159,7 @@
             if (active) link.setAttribute("aria-current", "true");
             else link.removeAttribute("aria-current");
           });
+          positionIndicator();
         });
       },
       { rootMargin: "-35% 0px -55% 0px" }
@@ -97,6 +167,27 @@
     targets.forEach(function (target) {
       observer.observe(target);
     });
+  }
+
+  // --- Pointer-follow glow on cards (transform + opacity only).
+  if (!calm()) {
+    document
+      .querySelectorAll(".gallery-card, .platform, .feature, .install-card")
+      .forEach(function (card) {
+        let frame = 0;
+        card.addEventListener("pointermove", function (event) {
+          // Touch scrolling should not drag the glow around.
+          if (event.pointerType === "touch" || frame) return;
+          const rect = card.getBoundingClientRect();
+          const x = event.clientX - rect.left;
+          const y = event.clientY - rect.top;
+          frame = window.requestAnimationFrame(function () {
+            card.style.setProperty("--px", x + "px");
+            card.style.setProperty("--py", y + "px");
+            frame = 0;
+          });
+        });
+      });
   }
 
   // --- Screenshot lightbox: click any screenshot to zoom, arrows to browse.
@@ -125,6 +216,11 @@
       dialogImage.src = shot.src;
       dialogImage.alt = shot.alt;
       dialogCaption.textContent = shot.title;
+      dialogImage.classList.remove("slide-in");
+      if (!calm()) {
+        void dialogImage.offsetWidth;
+        dialogImage.classList.add("slide-in");
+      }
     };
 
     openers.forEach(function (button, index) {

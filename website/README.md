@@ -71,9 +71,15 @@ import libraries. The exe imports only system DLLs and needs no installer.
 ## Screenshots and motion
 
 The screenshot gallery uses native `<dialog>` with a small progressive
-enhancement in `app.js` for click-to-zoom and arrow-key browsing. All
-animations use only `transform` and `opacity`, last 150–300 ms, and are disabled
-under `prefers-reduced-motion: reduce`.
+enhancement in `app.js` for click-to-zoom and arrow-key browsing.
+
+Motion is deliberately restrained: staggered scroll reveals, a sliding active
+nav pill, a scroll-progress line, header elevation, pointer-follow card glows,
+button/card hover lifts and short lightbox transitions. All animated properties
+are `transform` and `opacity`, UI transitions last 150–300 ms, and everything
+is disabled under `prefers-reduced-motion: reduce`. Scroll-reveal hiding is
+scoped to a `.js` class set in `<head>`, so the full page stays readable with
+JavaScript disabled.
 
 ## Deploying
 
